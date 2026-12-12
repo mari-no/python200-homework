@@ -287,7 +287,17 @@ def load_enriched_records(records):
 
 
 ##### Step 5: Verify
+# Strong example: "Today is suitable for outdoor running due to the mild
+# temperatures, no precipitation, and manageable wind speed..."
+# This is a good summary because it considers multiple weather factors
+# and clearly explains why the conditions are suitable for running.
 
+# Weaker example: "Running is not recommended today due to the high
+# maximum wind speed of 28.0 km/h..."
+# This summary focuses only on wind speed and ignores other weather
+# conditions, such as temperature and precipitation.
+# This might be caused by the prompt not explicitly requiring the LLM
+# to consider all available weather features when making its recommendation.
 def verify_results(supabase):
     # Fetch all enriched records from Supabase
     response = (
