@@ -1,0 +1,18 @@
+# Week 11 Pipeline Reflection
+
+My first full pipeline run completed successfully,
+ and all four Prefect tasks finished without errors or retries.
+  The pipeline extracted 365 weather records and successfully upserted 
+  them into the "weather_raw" table. The transform task found that all 
+  366 records were already enriched, so it skipped processing them 
+  and did not make unnecessary OpenAI API calls. 
+  I found Prefect useful because it organized 
+  the pipeline into separate tasks and showed 
+  their execution status and logs. I reviewed some 
+  existing LLM summaries from the previous assignment and found that 
+  they generally provided clear explanations, although some summaries
+   focused on only one weather condition instead of considering all the 
+   available data. If I ran this pipeline daily, I would change the date
+    range to retrieve the previous day's weather instead of using fixed dates 
+    for 2023. I would also configure a daily Prefect schedule and monitor
+     failed tasks so that problems could be detected and fixed quickly.
